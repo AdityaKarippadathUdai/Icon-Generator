@@ -106,7 +106,7 @@ MODEL_PATH = "/absolute/path/to/your/models/v1-5-pruned-emaonly.safetensors"
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/icon-generator.git
+git clone [https://github.com/YOUR_USERNAME/icon-generator.git](https://github.com/AdityaKarippadathUdai/Icon-Generator)
 cd icon-generator
 ```
 
