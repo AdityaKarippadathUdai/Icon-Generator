@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101a32"/>
+      <stop offset="100%" stop-color="#080e1c"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8"/>
+    </marker>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .title { fill:#f8fafc; font: bold 29px Arial,sans-serif; }
+      .subtitle { fill:#94a3b8; font: 14px Arial,sans-serif; }
+      .label { fill:#f8fafc; font:bold 16px Arial,sans-serif; }
+      .small { fill:#cbd5e1; font:12px Arial,sans-serif; }
+      .tiny { fill:#94a3b8; font:11px Arial,sans-serif; }
+      .node { stroke:#334155; stroke-width:1.5; }
+      .connection {
+        fill:none; stroke:#38bdf8; stroke-width:2.5;
+        marker-end:url(#arrow);
+        stroke-dasharray:8 7;
+        animation: flow 1.5s linear infinite;
+      }
+      @keyframes flow {
+        to { stroke-dashoffset:-30; }
+      }
+      @keyframes pulse {
+        0%,100% { opacity:1; }
+        50% { opacity:.55; }
+      }
+      .pulse { animation:pulse 2s infinite; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="680" rx="18" fill="url(#bg)"/>
+  <circle cx="1000" cy="70" r="120" fill="#2563eb" opacity=".06"/>
+  <circle cx="80" cy="600" r="140" fill="#7c3aed" opacity=".06"/>
+
+  <!-- Header -->
+  <text x="550" y="48" text-anchor="middle" class="title">AI ICON GENERATOR</text>
+  <text x="550" y="75" text-anchor="middle" class="subtitle">
+    Complete AI Image Generation &amp; Processing Architecture
+  </text>
+  <path d="M100 98 H1000" stroke="#334155" stroke-width="1"/>
+
+  <!-- Row 1: Input -->
+  <rect x="385" y="120" width="330" height="85" rx="13" fill="#172554" class="node"/>
+  <rect x="385" y="120" width="7" height="85" rx="3" fill="url(#blue)"/>
+  <text x="550" y="150" text-anchor="middle" class="label">🌐 USER INPUT / WEB UI</text>
+  <text x="550" y="175" text-anchor="middle" class="small">Prompt • Style • Number of Images • Seed</text>
+  <text x="550" y="192" text-anchor="middle" class="tiny">Icon description submission</text>
+
+  <!-- Arrow 1 -->
+  <path d="M550 205 V245" class="connection"/>
+  <text x="570" y="230" class="tiny">HTTP Request</text>
+
+  <!-- Row 2: API -->
+  <rect x="385" y="250" width="330" height="80" rx="13" fill="#172554" class="node"/>
+  <rect x="385" y="250" width="7" height="80" rx="3" fill="url(#blue)"/>
+  <text x="550" y="280" text-anchor="middle" class="label">🚀 FASTAPI + PYDANTIC</text>
+  <text x="550" y="303" text-anchor="middle" class="small">POST /generate-icon</text>
+  <text x="550" y="319" text-anchor="middle" class="tiny">Request validation &amp; handling</text>
+
+  <!-- Arrow 2 -->
+  <path d="M550 330 V370" class="connection"/>
+
+  <!-- Row 3: Prompt -->
+  <rect x="385" y="375" width="330" height="80" rx="13" fill="#312e81" class="node"/>
+  <rect x="385" y="375" width="7" height="80" rx="3" fill="url(#purple)"/>
+  <text x="550" y="405" text-anchor="middle" class="label">🧱 PROMPT ENGINEERING</text>
+  <text x="550" y="429" text-anchor="middle" class="small">Base Prompt + Style Presets</text>
+  <text x="550" y="445" text-anchor="middle" class="tiny">Construct final generation prompt</text>
+
+  <!-- Arrow 3 -->
+  <path d="M550 455 V495" class="connection"/>
+
+  <!-- Row 4: Stable Diffusion -->
+  <rect x="350" y="500" width="400" height="85" rx="13" fill="#312e81" class="node pulse"/>
+  <rect x="350" y="500" width="7" height="85" rx="3" fill="url(#purple)"/>
+  <text x="550" y="530" text-anchor="middle" class="label">🧠 STABLE DIFFUSION V1.5</text>
+  <text x="550" y="553" text-anchor="middle" class="small">Hugging Face Diffusers</text>
+  <text x="550" y="571" text-anchor="middle" class="tiny">AI Image Generation • PNG Output</text>
+
+  <!-- Left side: Post processing -->
+  <path d="M350 543 H250 V395" class="connection"/>
+  <rect x="55" y="280" width="250" height="115" rx="13" fill="#142d2b" class="node"/>
+  <rect x="55" y="280" width="7" height="115" rx="3" fill="url(#green)"/>
+  <text x="180" y="310" text-anchor="middle" class="label">🔬 OPENCV PROCESSING</text>
+  <text x="180" y="337" text-anchor="middle" class="small">1. Grayscale Conversion</text>
+  <text x="180" y="357" text-anchor="middle" class="small">2. Otsu Thresholding</text>
+  <text x="180" y="377" text-anchor="middle" class="small">3. Canny Edge Detection</text>
+
+  <!-- Arrow to processing from model -->
+  <path d="M350 543 H250 V395" class="connection"/>
+
+  <!-- Right side: Processing output -->
+  <path d="M305 337 H335" class="connection"/>
+  <rect x="55" y="440" width="250" height="85" rx="13" fill="#142d2b" class="node"/>
+  <text x="180" y="470" text-anchor="middle" class="label">✨ IMAGE OVERLAY</text>
+  <text x="180" y="493" text-anchor="middle" class="small">Binary + Edge Combination</text>
+  <text x="180" y="511" text-anchor="middle" class="tiny">Processed icon output</text>
+  <path d="M180 395 V440" class="connection"/>
+
+  <!-- Output -->
+  <rect x="800" y="280" width="250" height="105" rx="13" fill="#172554" class="node"/>
+  <rect x="800" y="280" width="7" height="105" rx="3" fill="url(#blue)"/>
+  <text x="925" y="312" text-anchor="middle" class="label">📦 FINAL RESPONSE</text>
+  <text x="925" y="338" text-anchor="middle" class="small">Base64 Encoded PNG</text>
+  <text x="925" y="360" text-anchor="middle" class="tiny">JSON API Response</text>
+
+  <!-- Output connection -->
+  <path d="M750 543 H925 V385" class="connection"/>
+
+  <!-- Return to UI -->
+  <path d="M925 280 V155 H715" class="connection"/>
+  <text x="835" y="143" text-anchor="middle" class="tiny">Response to Web UI</text>
+
+  <!-- Download -->
+  <rect x="800" y="440" width="250" height="85" rx="13" fill="#142d2b" class="node"/>
+  <text x="925" y="470" text-anchor="middle" class="label">⬇ DOWNLOAD ICON</text>
+  <text x="925" y="493" text-anchor="middle" class="small">PNG Image</text>
+  <text x="925" y="511" text-anchor="middle" class="tiny">User saves generated icon</text>
+  <path d="M925 385 V440" class="connection"/>
+
+  <!-- Footer -->
+  <path d="M100 615 H1000" stroke="#334155"/>
+  <text x="550" y="645" text-anchor="middle" class="subtitle">
+    AI-Powered Icon Generation • FastAPI • Stable Diffusion • OpenCV
+  </text>
+</svg>
